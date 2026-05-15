@@ -1,0 +1,41 @@
+name = "cf-backend-template"
+main = "src/index.ts"
+compatibility_date = "2024-10-22"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── KV Namespaces ───────────────────────────────────────────────────────────
+[[kv_namespaces]]
+binding = "CACHE"
+id = "REPLACE_WITH_YOUR_KV_ID"
+preview_id = "REPLACE_WITH_YOUR_KV_PREVIEW_ID"
+
+# ─── D1 Database ─────────────────────────────────────────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "cf-backend-template"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+# ─── R2 Bucket ───────────────────────────────────────────────────────────────
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "cf-backend-template-files"
+
+# ─── Environment Variables ────────────────────────────────────────────────────
+[vars]
+ENVIRONMENT = "development"
+APP_NAME = "cf-backend-template"
+# Secrets (do NOT put real values here, use: wrangler secret put JWT_SECRET)
+# JWT_SECRET =
+# API_KEY_SALT =
+
+# ─── Staging Environment ─────────────────────────────────────────────────────
+[env.staging]
+name = "cf-backend-template-staging"
+[env.staging.vars]
+ENVIRONMENT = "staging"
+
+# ─── Production Environment ──────────────────────────────────────────────────
+[env.production]
+name = "cf-backend-template-prod"
+[env.production.vars]
+ENVIRONMENT = "production"
